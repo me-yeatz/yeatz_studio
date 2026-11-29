@@ -1226,15 +1226,6 @@ export default function App() {
                         </div>
                       )}
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('contact')}
-                      className="inline-flex items-center justify-between gap-2 w-full px-3 py-2 border-[1.5px] border-[#111111] bg-[#FFFFFF] text-[11px] font-bold hover:bg-[#FFE100] transition-colors cursor-pointer"
-                    >
-                      <span>ENGAGE TEAM</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
                   </div>
                 );
               })}
