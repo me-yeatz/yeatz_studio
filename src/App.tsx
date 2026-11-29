@@ -287,15 +287,6 @@ export default function App() {
             {/* Left Dominant Featured Project Plate (7 cols) */}
             <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-6 bg-[#F6F6F2] lg:border-r-[1.5px] border-b-[1.5px] lg:border-b-0 border-[#111111]">
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs font-mono font-semibold text-[#F03D25] tracking-wider">
-                    M.YEATZ ARCHSTUDIO ({CONSULTANT_PROFILE.regNumber}) · BUILDING CONSULTANT
-                  </p>
-                  <span className="text-xs font-mono font-bold text-[#111111] tabular-nums">
-                    YEAR · 2020
-                  </span>
-                </div>
-
                 {/* Featured Project Photograph */}
                 <button
                   type="button"
@@ -468,6 +459,16 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* FULL-WIDTH STUDIO IDENTIFICATION CARD */}
+          <div className="border-t-[1.5px] border-[#111111] bg-[#FFFFFF] px-6 md:px-8 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-mono font-semibold text-[#F03D25] tracking-wider">
+              M.YEATZ ARCHSTUDIO ({CONSULTANT_PROFILE.regNumber}) · BUILDING CONSULTANT
+            </p>
+            <span className="text-xs font-mono font-bold text-[#111111] tabular-nums">
+              YEAR · 2020
+            </span>
           </div>
 
           {/* 3-CELL STATEMENT BANNER STRIP: (2026) | STATEMENT -> | AVAILABLE FOR NEW PROJECTS */}
