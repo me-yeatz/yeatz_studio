@@ -523,11 +523,17 @@ export const COLLABORATIONS_TEAM: CollaborationMember[] = [
   },
   {
     index: '03',
-    name: 'FRN Technical Solutions',
-    discipline: 'Drafting & Approval Specialist · SA0450354-W',
-    location: 'Seksyen 9, Shah Alam',
+    name: 'KHAJA STUDIO',
+    discipline: 'Architectural Design Partner · 003162092-M',
+    location: 'Shah Alam, Selangor',
     scope:
-      'Construction-grade tender packages, as-built measured documentation, and municipal submission scheduling.',
+      'Architectural design consultancy, spatial planning, and technical drawing coordination.',
+    logoSrc: '/assets/aistudio/Khajastudio_1b925fa1.png',
+    logoAlt: 'KHAJA STUDIO logo',
+    address: [
+      'No.2, Jalan Merah Pelangi Satu, U9/19a,',
+      'Kelab Golf Monterez, 40150 Shah Alam.',
+    ],
   },
   {
     index: '04',
@@ -554,19 +560,5 @@ export const COLLABORATIONS_TEAM: CollaborationMember[] = [
     email: 'amsquareinteriors@gmail.com',
     phone: '+603 64202463',
     whatsapp: '+60 17-343 4398',
-  },
-  {
-    index: '06',
-    name: 'KHAJA STUDIO',
-    discipline: 'Architectural Design Partner · 003162092-M',
-    location: 'Shah Alam, Selangor',
-    scope:
-      'Architectural design consultancy, spatial planning, and technical drawing coordination.',
-    logoSrc: '/assets/aistudio/Khajastudio_1b925fa1.png',
-    logoAlt: 'KHAJA STUDIO logo',
-    address: [
-      'No.2, Jalan Merah Pelangi Satu, U9/19a,',
-      'Kelab Golf Monterez, 40150 Shah Alam.',
-    ],
   },
 ];

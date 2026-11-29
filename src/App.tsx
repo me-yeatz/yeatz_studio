@@ -1083,7 +1083,7 @@ export default function App() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5">
               {COLLABORATIONS_TEAM.map((partner, idx, arr) => {
                 const isLast = idx === arr.length - 1;
                 return (
@@ -1091,11 +1091,9 @@ export default function App() {
                     key={partner.index}
                     className={`p-5 flex flex-col justify-between space-y-4 bg-[#F6F6F2] border-[#111111] ${
                       !isLast ? 'border-b-[1.5px]' : 'border-b-0'
-                    } ${idx < 4 ? 'md:border-b-[1.5px]' : 'md:border-b-0'} ${
-                      idx < 3 ? 'lg:border-b-[1.5px]' : 'lg:border-b-0'
-                    } ${idx % 2 === 0 ? 'md:border-r-[1.5px]' : 'md:border-r-0'} ${
-                      idx % 3 !== 2 ? 'lg:border-r-[1.5px]' : 'lg:border-r-0'
-                    }`}
+                    } ${idx < 4 ? 'md:border-b-[1.5px]' : 'md:border-b-0'} lg:border-b-0 ${
+                      idx % 2 === 0 ? 'md:border-r-[1.5px]' : 'md:border-r-0'
+                    } ${!isLast ? 'lg:border-r-[1.5px]' : 'lg:border-r-0'}`}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2 border-b border-[#111111]/20 pb-2">
