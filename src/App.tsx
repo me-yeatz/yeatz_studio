@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -141,22 +142,16 @@ export default function App() {
 
   const heroGalleryPlates = [
     {
+      src: '/assets/aistudio/farm-house_4__42b1acb2.png',
+      alt: 'Farm House Residence illuminated at twilight featuring symmetrical twin-gable roofs, louvered timber vents, elevated brick plinth, and stone entry steps',
+      caption: 'Farm House Residence · Shah Alam, Selangor (2020)',
+      projectId: 'farm-house-residence',
+    },
+    {
       src: '/assets/aistudio/Flora_Hills_2__e5f035c1.png',
       alt: "Floral Hill's garden pavilion in Puncak Alam at sunset with cantilevered mono-pitch roof and illuminated terracotta breeze-block screen",
       caption: "Floral Hill's · Puncak Alam, Selangor (2024)",
       projectId: 'floral-hills',
-    },
-    {
-      src: '/src/assets/images/commercial_facade_tower_1795899037885.jpg',
-      alt: 'Monochrome upward geometric perspective of Damansara steel diagrid tower',
-      caption: 'Damansara Diagrid Tower · Selangor',
-      projectId: 'damansara-diagrid-tower',
-    },
-    {
-      src: '/src/assets/images/cultural_arts_pavilion_1795899038401.jpg',
-      alt: 'Cantilevered concrete canopy of Shah Alam Cultural Pavilion',
-      caption: 'Shah Alam Cultural Pavilion · Selangor',
-      projectId: 'shah-alam-cultural-pavilion',
     },
   ];
 
@@ -281,194 +276,145 @@ export default function App() {
       <TopNav activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="max-w-[1360px] mx-auto border-x-[1.5px] border-[#111111] bg-[#FFFFFF]">
-        {/* 1. NEO-BRUTALIST HERO GRID */}
+        {/* 1. PROFESSIONAL PORTFOLIO HERO */}
         <section id="hero" className="border-b-[1.5px] border-[#111111]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Left Dominant Featured Project Plate (7 cols) */}
-            <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-between gap-6 bg-[#F6F6F2] lg:border-r-[1.5px] border-b-[1.5px] lg:border-b-0 border-[#111111]">
-              <div className="space-y-4">
-                {/* Featured Project Photograph */}
-                <button
-                  type="button"
-                  onClick={() => handleOpenLightbox(PORTFOLIO_PROJECTS[0])}
-                  aria-label="Inspect Farm House Residence project dossier"
-                  className="w-full aspect-[16/9] border-[1.5px] border-[#111111] overflow-hidden bg-[#141414] group block cursor-pointer"
-                >
-                  <ArchitecturalImage
-                    src="/assets/aistudio/farm-house_4__42b1acb2.png"
-                    alt="Farm House Residence illuminated at twilight featuring symmetrical twin-gable roofs, louvered timber vents, elevated brick plinth, and stone entry steps"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </button>
-
-                {/* Project Metadata & Review */}
-                <div className="border-[1.5px] border-[#111111] bg-[#FFFFFF] divide-y-[1.5px] divide-[#111111]">
-                  <div className="grid grid-cols-1 sm:grid-cols-12 divide-y-[1.5px] sm:divide-y-0 sm:divide-x-[1.5px] divide-[#111111]">
-                    <div className="sm:col-span-8 px-4 py-3">
-                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#52524E]">
-                        Project
-                      </span>
-                      <h1 className="font-brutal text-2xl md:text-3xl font-bold uppercase tracking-tight text-[#111111] leading-none mt-1">
-                        Farm House Residence
-                      </h1>
-                    </div>
-                    <div className="sm:col-span-4 px-4 py-3 bg-[#FFE100]">
-                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#111111]/75">
-                        Year
-                      </span>
-                      <p className="font-brutal text-2xl md:text-3xl font-bold tabular-nums text-[#111111] leading-none mt-1">
-                        2020
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-4 py-3.5 space-y-1.5">
-                    <span className="block text-[10px] font-mono uppercase tracking-wider text-[#F03D25] font-semibold">
-                      Project Overview
-                    </span>
-                    <p className="text-xs md:text-sm leading-relaxed text-[#262624]">
-                      Set upon an elevated brick masonry plinth with an illuminated stone entry
-                      stair, Farm House Residence pairs symmetrical twin-gable roof wings and
-                      louvered ridge vents with a deep, wrap-around timber verandah. Framed by
-                      fluted square pilasters, slatted shading soffits, and full-height
-                      steel-framed glass doors, the single-storey tropical villa balances passive
-                      cross-ventilation, warm twilight lighting, and practical construction
-                      detailing.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center gap-2.5 text-xs font-semibold tracking-wide text-[#111111]">
-                  <span
-                    className="w-3 h-3 bg-[#FFE100] border border-[#111111] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>BUILDING CONSULTANCY · TECHNICAL DRAWINGS · UBBL COMPLIANCE</span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('project')}
-                    className="inline-flex items-center gap-4 px-5 py-3 bg-[#FFFFFF] border-[1.5px] border-[#111111] text-xs font-bold tracking-wide text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>VIEW OUR PROJECT</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenLightbox(PORTFOLIO_PROJECTS[0])}
-                    className="inline-flex items-center gap-2 px-4 py-3 bg-[#FFE100] border-[1.5px] border-[#111111] text-xs font-bold tracking-wide text-[#111111] hover:bg-[#F03D25] hover:text-[#FFFFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>INSPECT FARM HOUSE</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <span className="text-xs font-mono text-[#52524E] tabular-nums">
-                    SHAH ALAM, SELANGOR · MALAYSIA
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Studio Intro + Vermilion Globe + Concrete Architecture Photo (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col justify-between bg-[#F6F6F2]">
-              {/* Top Right Statement + Controls Row */}
-              <div className="grid grid-cols-12 border-b-[1.5px] border-[#111111]">
-                <div className="col-span-8 p-6 md:p-7 flex flex-col justify-between gap-4">
-                  <p className="text-xs md:text-sm font-semibold leading-snug text-[#111111]">
-                    Led by M. Nor Hidayat, Senior Technical Architect translating
-                    client requirements into accurate construction documentation.
-                  </p>
-                  <div className="flex items-center justify-between pt-2">
-                    <span className="text-[11px] font-mono text-[#52524E]">
-                      {activeHeroPlate.caption}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setHeroPlateIndex((prev) => prev + 1)}
-                      aria-label="Cycle hero architectural photograph"
-                      className="w-8 h-8 border-[1.5px] border-[#111111] bg-[#FFFFFF] flex items-center justify-center hover:bg-[#FFE100] transition-colors cursor-pointer"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Vermilion Wire-Globe Tile */}
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('contact')}
-                  aria-label="Consultancy studio locations"
-                  className="col-span-4 bg-[#F03D25] border-l-[1.5px] border-[#111111] flex items-center justify-center p-4 hover:bg-[#D9321C] transition-colors cursor-pointer"
-                >
-                  <BrutalistGlobeSvg />
-                </button>
-              </div>
-
-              {/* Main Framed Architecture Plate + Metadata */}
-              <div className="p-6 md:p-7 flex-1 flex flex-col justify-between gap-4 bg-[#FFFFFF]">
-                <button
-                  type="button"
-                  onClick={() => handleOpenLightbox(activeHeroProject)}
-                  className="w-full aspect-[4/3] border-[1.5px] border-[#111111] overflow-hidden bg-[#141414] group cursor-pointer"
-                  aria-label={`Inspect ${activeHeroProject.title}`}
-                >
-                  <ArchitecturalImage
-                    src={activeHeroPlate.src}
-                    alt={activeHeroPlate.alt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
-
-                <div className="border-[1.5px] border-[#111111] bg-[#F6F6F2] divide-y-[1.5px] divide-[#111111]">
-                  <div className="grid grid-cols-12 divide-x-[1.5px] divide-[#111111]">
-                    <div className="col-span-8 px-3.5 py-2.5 bg-[#FFFFFF]">
-                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#52524E]">
-                        Project
-                      </span>
-                      <p className="font-brutal text-lg md:text-xl font-bold uppercase tracking-tight text-[#111111] leading-none mt-1">
-                        {activeHeroProject.title}
-                      </p>
-                    </div>
-                    <div className="col-span-4 px-3.5 py-2.5 bg-[#FFE100]">
-                      <span className="block text-[10px] font-mono uppercase tracking-wider text-[#111111]/75">
-                        Year
-                      </span>
-                      <p className="font-brutal text-lg md:text-xl font-bold tabular-nums text-[#111111] leading-none mt-1">
-                        {activeHeroProject.year}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-3.5 py-2 bg-[#FFFFFF]">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#52524E]">
-                      Location ·{' '}
-                    </span>
-                    <span className="text-xs font-semibold text-[#111111]">
-                      {activeHeroProject.location}
-                    </span>
-                  </div>
-                  <div className="px-3.5 py-2.5 bg-[#FFFFFF] space-y-1">
-                    <span className="block text-[10px] font-mono uppercase tracking-wider text-[#F03D25] font-semibold">
-                      Project Overview
-                    </span>
-                    <p className="text-xs leading-relaxed text-[#262624]">
-                      {activeHeroProject.summary}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* FULL-WIDTH STUDIO IDENTIFICATION CARD */}
-          <div className="border-t-[1.5px] border-[#111111] bg-[#FFFFFF] px-6 md:px-8 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-3">
+          {/* Full-width studio identification header */}
+          <div className="border-b-[1.5px] border-[#111111] bg-[#FFFFFF] px-6 md:px-8 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-mono font-semibold text-[#F03D25] tracking-wider">
               M.YEATZ ARCHSTUDIO ({CONSULTANT_PROFILE.regNumber}) · BUILDING CONSULTANT
             </p>
             <span className="text-xs font-mono font-bold text-[#111111] tabular-nums">
               YEAR · 2020
             </span>
+          </div>
+
+          {/* Full-width swipeable hero image */}
+          <div className="relative border-b-[1.5px] border-[#111111] bg-[#141414]">
+            <button
+              type="button"
+              onClick={() => handleOpenLightbox(activeHeroProject)}
+              aria-label={`Inspect ${activeHeroProject.title}`}
+              className="block w-full aspect-[16/9] md:aspect-[21/9] xl:aspect-[2.6/1] overflow-hidden group cursor-pointer"
+            >
+              <ArchitecturalImage
+                key={activeHeroPlate.src}
+                src={activeHeroPlate.src}
+                alt={activeHeroPlate.alt}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </button>
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 bg-gradient-to-t from-[#111111]/85 via-[#111111]/35 to-transparent px-5 md:px-8 lg:px-10 pt-16 pb-5">
+              <div className="min-w-0 text-[#FFFFFF]">
+                <span className="block text-[10px] font-mono font-semibold uppercase tracking-widest text-[#FFE100]">
+                  {String(heroPlateIndex + 1).padStart(2, '0')} /{' '}
+                  {String(heroGalleryPlates.length).padStart(2, '0')} · FEATURED WORK
+                </span>
+                <p className="font-brutal text-xl md:text-3xl font-bold uppercase tracking-tight leading-tight mt-1">
+                  {activeHeroProject.title}
+                </p>
+                <span className="block text-[11px] font-mono text-white/75 mt-1">
+                  {activeHeroPlate.caption}
+                </span>
+              </div>
+              <div className="pointer-events-auto flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHeroPlateIndex(
+                      (prev) => (prev - 1 + heroGalleryPlates.length) % heroGalleryPlates.length,
+                    )
+                  }
+                  aria-label="Previous featured project"
+                  className="w-9 h-9 border-[1.5px] border-[#FFFFFF] bg-[#111111]/40 text-[#FFFFFF] flex items-center justify-center hover:bg-[#FFE100] hover:text-[#111111] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHeroPlateIndex((prev) => (prev + 1) % heroGalleryPlates.length)
+                  }
+                  aria-label="Next featured project"
+                  className="w-9 h-9 border-[1.5px] border-[#FFFFFF] bg-[#111111]/40 text-[#FFFFFF] flex items-center justify-center hover:bg-[#FFE100] hover:text-[#111111] transition-colors cursor-pointer"
+                >
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Relocated featured project dossier */}
+          <div className="p-6 md:p-8 lg:p-10 bg-[#F6F6F2]">
+            <div className="border-[1.5px] border-[#111111] bg-[#FFFFFF] divide-y-[1.5px] divide-[#111111]">
+              <div className="grid grid-cols-1 sm:grid-cols-12 divide-y-[1.5px] sm:divide-y-0 sm:divide-x-[1.5px] divide-[#111111]">
+                <div className="sm:col-span-8 px-4 py-3">
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#52524E]">
+                    Project
+                  </span>
+                  <h1 className="font-brutal text-2xl md:text-3xl font-bold uppercase tracking-tight text-[#111111] leading-none mt-1">
+                    Farm House Residence
+                  </h1>
+                </div>
+                <div className="sm:col-span-4 px-4 py-3 bg-[#FFE100]">
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#111111]/75">
+                    Year
+                  </span>
+                  <p className="font-brutal text-2xl md:text-3xl font-bold tabular-nums text-[#111111] leading-none mt-1">
+                    2020
+                  </p>
+                </div>
+              </div>
+              <div className="px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <p className="text-xs md:text-sm font-semibold leading-relaxed text-[#111111] max-w-3xl">
+                  Led by M. Nor Hidayat, Senior Technical Architect translating client
+                  requirements into accurate construction documentation.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('contact')}
+                  aria-label="Consultancy studio locations"
+                  className="w-12 h-12 shrink-0 bg-[#F03D25] border-[1.5px] border-[#111111] flex items-center justify-center hover:bg-[#D9321C] transition-colors cursor-pointer"
+                >
+                  <BrutalistGlobeSvg />
+                </button>
+              </div>
+              <div className="px-4 py-3.5 space-y-1.5">
+                <span className="block text-[10px] font-mono uppercase tracking-wider text-[#F03D25] font-semibold">
+                  Project Overview
+                </span>
+                <p className="text-xs md:text-sm leading-relaxed text-[#262624]">
+                  Set upon an elevated brick masonry plinth with an illuminated stone entry
+                  stair, Farm House Residence pairs symmetrical twin-gable roof wings and
+                  louvered ridge vents with a deep, wrap-around timber verandah. Framed by
+                  fluted square pilasters, slatted shading soffits, and full-height
+                  steel-framed glass doors, the single-storey tropical villa balances passive
+                  cross-ventilation, warm twilight lighting, and practical construction
+                  detailing.
+                </p>
+              </div>
+              <div className="px-4 py-3 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('project')}
+                  className="inline-flex items-center gap-4 px-5 py-3 bg-[#FFFFFF] border-[1.5px] border-[#111111] text-xs font-bold tracking-wide text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>VIEW OUR PROJECT</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleOpenLightbox(PORTFOLIO_PROJECTS[0])}
+                  className="inline-flex items-center gap-2 px-4 py-3 bg-[#FFE100] border-[1.5px] border-[#111111] text-xs font-bold tracking-wide text-[#111111] hover:bg-[#F03D25] hover:text-[#FFFFFF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>INSPECT FARM HOUSE</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+                <span className="text-xs font-mono text-[#52524E] tabular-nums">
+                  SHAH ALAM, SELANGOR · MALAYSIA
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* 3-CELL STATEMENT BANNER STRIP: (2026) | STATEMENT -> | AVAILABLE FOR NEW PROJECTS */}
